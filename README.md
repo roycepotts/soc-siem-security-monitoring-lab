@@ -4,7 +4,7 @@
 
 **Certification:** CompTIA Security+ CE
 
-**Project Status:** In Development
+**Project Status:** Core Splunk SIEM Detection Queries Successfully Validated
 
 ## Project Overview
 
@@ -99,3 +99,58 @@ will be used.
 - [ ] Security dashboard created
 - [ ] Incident investigation completed
 - [ ] Final project documentation completed
+
+
+## Splunk SIEM Laboratory Validation
+
+**Validation Date:** December 18, 2026
+
+**Environment:** Local Splunk Enterprise installation
+
+**Index:** soc_lab
+
+**Source Type:** authentication_events
+
+### Validated Results
+
+| Detection Metric | Result |
+|---|---|
+| Authentication events ingested | 25 |
+| Failed authentication events | 17 |
+| Successful authentication events | 8 |
+| Source IPs with repeated failures | 3 |
+| Potential password spraying sources | 1 |
+| Suspicious successful login events | 1 |
+
+### Security Investigation Findings
+
+- Identified repeated authentication failures from three
+  simulated source IP addresses.
+- Detected a potential password spraying pattern involving
+  five distinct user accounts.
+- Identified a successful administrator login following
+  six failed authentication attempts.
+- Correlated authentication events using Splunk SPL.
+
+### Technical Skills Demonstrated
+
+- Splunk Enterprise installation and configuration
+- SIEM index and source type configuration
+- Security event ingestion and log analysis
+- Splunk Search Processing Language (SPL)
+- Potential brute-force attack detection
+- Potential password spraying detection
+- Authentication event correlation
+- Security investigation and documentation
+- GitHub technical portfolio management
+
+### Validation Evidence
+
+![Splunk Suspicious Successful Login Detection](screenshots/splunk_suspicious_successful_login.png)
+
+### Laboratory Disclaimer
+
+This independent cybersecurity portfolio project uses
+synthetic authentication data in a controlled laboratory
+environment. The findings represent simulated security
+scenarios rather than actual production security incidents.
