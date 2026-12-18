@@ -1,0 +1,37 @@
+name: SOC Security Analysis
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  authentication-analysis:
+    name: Authentication Security Analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify Python version
+        run: python --version
+
+      - name: Validate Python syntax
+        run: python -m py_compile scripts/authentication_analyzer.py
+
+      - name: Execute authentication security analyzer
+        run: python scripts/authentication_analyzer.py
